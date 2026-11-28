@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyPulse – Marks Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07081a;--text:#eef0ff;--muted:#9aa0d0;--glass:rgba(255,255,255,.06);--gb:rgba(255,255,255,.13);--inp:rgba(255,255,255,.07);--a:#7c6cff;--b:#22d3ee;--c:#f472b6;--good:#34d399;--bad:#fb7185;--grid:rgba(255,255,255,.12);--o1:.5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef0fb;--text:#16183a;--muted:#5d628f;--glass:rgba(255,255,255,.62);--gb:rgba(120,120,200,.25);--inp:rgba(255,255,255,.8);--grid:rgba(60,60,120,.15);--o1:.35;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef0fb;--text:#16183a;--muted:#5d628f;--glass:rgba(255,255,255,.62);--gb:rgba(120,120,200,.25);--inp:rgba(255,255,255,.8);--grid:rgba(60,60,120,.15);--o1:.35;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;overflow-x:hidden}
+.aur{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aur i{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--o1);animation:drift 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:46vmax;height:46vmax;background:var(--a);left:-12vmax;top:-14vmax}
+.aur i:nth-child(2){width:40vmax;height:40vmax;background:var(--b);right:-12vmax;top:18vh;animation-delay:-6s}
+.aur i:nth-child(3){width:36vmax;height:36vmax;background:var(--c);left:25vw;bottom:-18vmax;animation-delay:-11s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2) rotate(40deg)}}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+nav{position:sticky;top:0;z-index:20;margin:10px auto 0;max-width:1040px;width:calc(100% - 20px);padding:8px 10px 8px 16px;display:flex;align-items:center;gap:6px;border-radius:99px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%)}
+nav .logo{font-weight:800;font-size:1.15rem;margin-right:auto;cursor:pointer;background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}
+nav a{cursor:pointer;padding:7px 13px;border-radius:99px;font-size:.88rem;color:var(--muted);white-space:nowrap;transition:.25s}
+nav a:hover{color:var(--text)}nav a.on{color:#fff;background:linear-gradient(135deg,var(--a),var(--c));box-shadow:0 4px 18px rgba(124,108,255,.45)}
+.wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:22px 14px 40px}
+.view{display:none}.view.on{display:block;animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px)}}
+.glass{position:relative;background:var(--glass);border:1px solid var(--gb);border-radius:24px;padding:22px;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glass:hover::before{opacity:1}
+.stack{display:grid;gap:18px}
+h1.t{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.04;margin:0 0 14px;font-weight:800;letter-spacing:-1.5px}
+.grad{background:linear-gradient(100deg,var(--b),var(--a) 45%,var(--c),var(--b));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:250% 0}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:34px 0 10px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;text-align:center}.hero .cta{justify-content:center}}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;font-size:.8rem;background:var(--glass);border:1px solid var(--gb);color:var(--muted);margin-bottom:16px}
+.pill b{color:var(--good)}
+.lead{color:var(--muted);font-size:1.1rem;max-width:480px;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border:0;color:#fff;font-weight:600;padding:12px 24px;border-radius:99px;background:linear-gradient(135deg,var(--a),var(--c));position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 26px rgba(124,108,255,.45)}
+button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .6s}
+button:hover{transform:translateY(-2px)}button:hover::after{left:130%}
+button.ghost{background:var(--glass);border:1px solid var(--gb);color:var(--text);box-shadow:none}
+input,select,textarea{font:inherit;color:var(--text);background:var(--inp);border:1px solid var(--gb);border-radius:14px;padding:12px 14px;min-width:0;transition:.2s}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.art{width:100%;height:auto;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(.6deg)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s ease-in-out infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mq{overflow:hidden;margin:26px 0;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.mq div{display:flex;gap:40px;width:max-content;animation:mq 26s linear infinite;font-weight:700;font-size:1.3rem;color:var(--muted);opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.big{text-align:center}.big b{display:block;font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}.big span{color:var(--muted);font-size:.85rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tile{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.tile:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--b)}
+.tile .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:14px;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 24px var(--g1);animation:pop 3s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.08) rotate(-4deg)}}
+.tile h3{margin:0 0 4px;font-size:1.2rem}.tile p{margin:0;color:var(--muted);font-size:.9rem}.tile .ar{position:absolute;right:20px;bottom:16px;font-size:1.4rem;opacity:.5;transition:.3s}.tile:hover .ar{opacity:1;transform:translateX(6px)}
+.vh{display:flex;align-items:center;gap:12px;margin-bottom:16px}.vh h2{margin:0;font-size:1.6rem;font-weight:700}
+.back{padding:8px 16px;font-size:.85rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 8px 7px 16px;border-radius:99px;color:#fff;font-weight:600;font-size:.9rem;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:rise .4s}
+.chip button{padding:0 9px;background:rgba(255,255,255,.28);box-shadow:none;line-height:1.5}
+.dash{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:center}@media(max-width:640px){.dash{grid-template-columns:1fr}}
+.ring{position:relative;width:200px;margin:auto}.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:2rem;font-weight:800;line-height:1.1}.ring small{font-size:.75rem;font-weight:400;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{padding:14px;border-radius:18px;background:var(--inp);border:1px solid var(--gb);border-left:4px solid var(--c)}.stat i{font-style:normal;font-size:1.3rem}.stat b{display:block;font-size:1.4rem}.stat span{font-size:.76rem;color:var(--muted)}
+svg.ch{width:100%;height:auto;display:block}
+.bar{display:grid;grid-template-columns:120px 1fr 58px;gap:10px;align-items:center;margin:12px 0;font-size:.9rem}.bar div{background:var(--inp);border-radius:99px;height:16px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;animation:grow 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{width:0!important}}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--gb);white-space:nowrap}th{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.8px}
+tr.r{animation:rise .4s both}.g{display:inline-block;min-width:30px;text-align:center;padding:2px 10px;border-radius:99px;color:#fff;font-weight:700;font-size:.8rem}
+.empty{color:var(--muted);text-align:center;padding:22px}.empty svg{width:110px;display:block;margin:0 auto 8px}
+.up{color:var(--good)}.down{color:var(--bad)}
+textarea{width:100%;height:100px;font-size:.8rem}h3.s{margin:22px 0 8px;font-size:1.05rem}
+footer{position:relative;z-index:2;text-align:center;padding:22px 16px 34px;color:var(--muted);font-size:.9rem}footer b{background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);z-index:50;padding:12px 22px;border-radius:99px;background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}#toast.s{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="aur"><i></i><i></i><i></i></div><div class="grid"></div>
+<nav><div class="logo" data-go="home">⚡ StudyPulse</div>
+<div class="links"><a data-go="home">Home</a><a data-go="menu">Menu</a><a data-go="subjects">Subjects</a><a data-go="log">Log</a><a data-go="analytics">Analytics</a><a data-go="papers">Papers</a></div>
+<button class="ghost" id="th" style="padding:7px 12px;margin-left:6px" title="Theme">🌓</button></nav>
+<div class="wrap">
+
+<section class="view" id="v-home">
+<div class="hero"><div><span class="pill"><b>●</b> Free · Private · Works offline</span>
+<h1 class="t">Track your <span class="grad">progress.</span><br>Beat your <span class="grad">best.</span></h1>
+<p class="lead">Add your subjects, log every paper you sit and watch your marks rise on live, beautiful charts.</p>
+<div class="cta"><button data-go="menu">Get started →</button><button class="ghost" data-go="analytics">View analytics</button></div></div>
+<svg class="art" viewBox="0 0 360 280" aria-hidden="true"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#7c6cff"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+<rect x="20" y="30" width="270" height="190" rx="26" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/>
+<rect x="42" y="54" width="90" height="10" rx="5" fill="rgba(255,255,255,.35)"/><rect x="42" y="72" width="50" height="7" rx="3.5" fill="rgba(255,255,255,.2)"/>
+<polyline class="draw" pathLength="1" points="44,190 90,160 130,172 180,120 226,132 270,70" fill="none" stroke="url(#hg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="270" cy="70" r="9" fill="#f472b6"/><rect x="230" y="150" width="14" height="44" rx="5" fill="#22d3ee" opacity=".7"/><rect x="252" y="130" width="14" height="64" rx="5" fill="#7c6cff" opacity=".7"/>
+<g><circle cx="310" cy="64" r="26" fill="rgba(124,108,255,.55)"/><text x="298" y="74" font-size="26">🎯</text></g>
+<g><circle cx="318" cy="200" r="22" fill="rgba(244,114,182,.55)"/><text x="307" y="209" font-size="22">🏆</text></g>
+<g><circle cx="40" cy="236" r="20" fill="rgba(34,211,238,.55)"/><text x="30" y="244" font-size="20">📚</text></g></svg></div>
+<div class="mq"><div><span>📚 Physics</span><span>🧪 Chemistry</span><span>📐 Maths</span><span>🧬 Biology</span><span>💻 ICT</span><span>🌍 Geography</span><span>📚 Physics</span><span>🧪 Chemistry</span><span>📐 Maths</span><span>🧬 Biology</span><span>💻 ICT</span><span>🌍 Geography</span></div></div>
+<div class="stats3" style="margin-bottom:18px"><div class="glass big"><b id="hs">0</b><span>Subjects</span></div><div class="glass big"><b id="hp">0</b><span>Papers logged</span></div><div class="glass big"><b id="ha">0%</b><span>Overall average</span></div></div>
+<div class="glass" style="margin-bottom:18px"><h3 class="s" style="margin-top:0">📊 Your marks at a glance (%)</h3><div id="hline"></div></div>
+<div class="tiles" id="ft"></div></section>
+
+<section class="view" id="v-menu"><div class="vh"><h2>Main <span class="grad">menu</span></h2></div><div class="tiles" id="mt"></div></section>
+
+<section class="view" id="v-subjects"><div class="vh"><button class="ghost back" data-go="menu">← Menu</button><h2>Your subjects</h2></div>
+<div class="glass"><div class="row"><input id="sn" placeholder="Subject name (e.g. Physics)" style="flex:1;min-width:180px"><input id="sc" type="color" value="#7c6cff" style="padding:3px;width:54px;height:46px"><button id="addS">+ Add subject</button></div>
+<div class="row" id="chips" style="margin-top:18px"></div></div></section>
+
+<section class="view" id="v-log"><div class="vh"><button class="ghost back" data-go="menu">← Menu</button><h2>Log a paper</h2></div>
+<div class="glass"><div class="grid2"><select id="rs"></select><input id="rn" placeholder="Paper name (e.g. 2024 Past Paper)"><input id="rd" type="date"><input id="rm" type="number" min="0" step="any" placeholder="Marks obtained"><input id="rx" type="number" min="1" step="any" value="100" placeholder="Out of"></div>
+<div class="row" style="margin-top:16px"><button id="addR">Save marks</button></div></div></section>
+
+<section class="view" id="v-analytics"><div class="vh"><button class="ghost back" data-go="menu">← Menu</button><h2>Analytics</h2></div>
+<div class="stack"><div class="glass"><div class="row" style="margin-bottom:16px"><select id="fs"></select></div>
+<div class="dash"><div class="ring" id="ring"></div><div class="stats" id="stats"></div></div></div>
+<div class="glass"><h3 class="s" style="margin-top:0">📊 Score trend (%)</h3><div id="line"></div></div>
+<div class="glass"><h3 class="s" style="margin-top:0">🏆 Average by subject</h3><div id="bars"></div></div></div></section>
+
+<section class="view" id="v-papers"><div class="vh"><button class="ghost back" data-go="menu">← Menu</button><h2>All papers</h2></div><div class="glass"><div class="scroll" id="tbl"></div></div></section>
+
+<section class="view" id="v-backup"><div class="vh"><button class="ghost back" data-go="menu">← Menu</button><h2>Backup</h2></div>
+<div class="glass"><p style="margin:0 0 12px;color:var(--muted)">Your data saves automatically in this browser. Copy the backup code to move it to another device.</p>
+<textarea id="bk" placeholder="Backup code appears here / paste a code to restore"></textarea>
+<div class="row" style="margin-top:12px"><button id="exp">Show backup code</button><button class="ghost" id="imp">Restore from pasted code</button></div></div></section>
+</div>
+<footer>Developed By <b>Sahan Nugaliyadda</b> with Claude AI</footer>
+<div id="toast"></div>
+<script>
+const KEY='studytrack_v1';
+let S={subjects:[],records:[]};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&p.subjects&&p.records)S=p}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sub=id=>S.subjects.find(s=>s.id===id),pct=r=>r.score/r.max*100;
+const grade=p=>p>=75?['A','#10b981']:p>=65?['B','#3b82f6']:p>=50?['C','#f59e0b']:p>=35?['S','#f97316']:['W','#ef4444'];
+const MENU=[['subjects','🎨','Subjects','Add or remove the subjects you study','#7c6cff','#a78bfa'],['log','✏️','Log marks','Enter a paper result in seconds','#22d3ee','#3b82f6'],['analytics','📈','Analytics','Rings, trends and subject rankings','#f472b6','#fb7185'],['papers','🗂️','All papers','Every result with grades','#34d399','#22d3ee'],['backup','🔒','Backup','Save or restore your data','#f59e0b','#f472b6']];
+const tile=(m,i)=>`<div class="glass tile" data-go="${m[0]}" style="--g1:${m[4]};--g2:${m[5]};animation:rise .6s ${i*.07}s both"><div class="ic" style="animation-delay:${i*.4}s">${m[1]}</div><h3>${m[2]}</h3><p>${m[3]}</p><span class="ar">→</span></div>`;
+$('mt').innerHTML=MENU.map(tile).join('');$('ft').innerHTML=MENU.slice(0,4).map(tile).join('');
+$('rd').value=new Date().toISOString().slice(0,10);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),2200)}
+function go(h){h=h||'home';if(!$('v-'+h))h='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===h));window.scrollTo({top:0,behavior:'smooth'});if(h==='home')counters()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){const h=t.dataset.go;if(location.hash==='#'+h)go(h);else location.hash=h}});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+document.addEventListener('mousemove',e=>{const g=e.target.closest&&e.target.closest('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+function count(el,v,d,suf){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=(v*e).toFixed(d)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function counters(){const ps=S.records.filter(r=>sub(r.sid)).map(pct);count($('hs'),S.subjects.length,0,'');count($('hp'),ps.length,0,'');count($('ha'),ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:0,1,'%')}
+$('th').onclick=()=>{const d=document.documentElement;d.setAttribute('data-theme',getComputedStyle(d).colorScheme==='dark'?'light':'dark')};
+$('addS').onclick=()=>{const n=$('sn').value.trim();if(!n)return;S.subjects.push({id:uid(),name:n,color:$('sc').value});$('sn').value='';save();render();toast('✔ Subject added')};
+$('sn').onkeydown=e=>{if(e.key==='Enter')$('addS').click()};
+$('addR').onclick=()=>{const sid=$('rs').value,sc=parseFloat($('rm').value),mx=parseFloat($('rx').value);
+ if(!sid)return toast('Add a subject first');
+ if(isNaN(sc)||isNaN(mx)||mx<=0||sc<0||sc>mx)return toast('Please enter valid marks');
+ S.records.push({id:uid(),sid,name:$('rn').value.trim()||'Paper',date:$('rd').value||new Date().toISOString().slice(0,10),score:sc,max:mx});
+ $('rm').value='';$('rn').value='';save();render();toast('✔ Marks saved!');$('rm').focus()};
+$('exp').onclick=()=>{$('bk').value=JSON.stringify(S)};
+$('imp').onclick=()=>{try{const p=JSON.parse($('bk').value);if(!p.subjects||!p.records)throw 0;S=p;save();render();toast('✔ Restored')}catch(e){toast('Invalid backup code')}};
+$('fs').onchange=render;
+window.delS=id=>{if(confirm('Delete this subject and all its marks?')){S.subjects=S.subjects.filter(s=>s.id!==id);S.records=S.records.filter(r=>r.sid!==id);save();render()}};
+window.delR=id=>{S.records=S.records.filter(r=>r.id!==id);save();render()};
+const emptySvg=t=>`<div class="empty"><svg viewBox="0 0 120 80"><rect x="10" y="12" width="100" height="56" rx="12" fill="none" stroke="var(--gb)" stroke-width="2"/><polyline class="draw" pathLength="1" points="22,54 44,40 62,48 84,28 100,34" fill="none" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/></svg>${t}</div>`;
+function lineChart(series,pf='',lab=false){
+ const pts=series.flatMap(s=>s.pts);if(!pts.length)return emptySvg('Add some marks to see your chart');
+ const W=640,H=290,L=40,R=16,T=16,B=36,ts=pts.map(p=>p.t),t0=Math.min(...ts),t1=Math.max(...ts);
+ const X=t=>t1===t0?(L+W-R)/2:L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(100-v)/100*(H-T-B);let defs='',g='';
+ series.forEach((s,i)=>defs+=`<linearGradient id="a${pf}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".45"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient>`);
+ for(const v of [0,25,50,75,100])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-dasharray="4 6"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`;
+ const fd=t=>new Date(t).toISOString().slice(0,10);
+ g+=`<text x="${L}" y="${H-10}" font-size="11" fill="var(--muted)">${fd(t0)}</text>`;if(t1!==t0)g+=`<text x="${W-R}" y="${H-10}" text-anchor="end" font-size="11" fill="var(--muted)">${fd(t1)}</text>`;
+ series.forEach((s,i)=>{if(!s.pts.length)return;const p=s.pts.map(q=>X(q.t)+','+Y(q.y));
+  if(s.pts.length>1)g+=`<polygon points="${X(s.pts[0].t)},${Y(0)} ${p.join(' ')} ${X(s.pts[s.pts.length-1].t)},${Y(0)}" fill="url(#a${pf}${i})"/>`;
+  g+=`<polyline class="draw" pathLength="1" style="animation-iteration-count:1;animation-direction:normal" fill="none" stroke="${s.color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${p.join(' ')}"/>`;
+  for(const q of s.pts)g+=`<circle cx="${X(q.t)}" cy="${Y(q.y)}" r="6.5" fill="var(--bg)" stroke="${s.color}" stroke-width="3"><title>${esc(s.name)} – ${esc(q.n)}: ${q.y.toFixed(1)}%</title></circle>`+(lab?`<text x="${X(q.t)}" y="${Y(q.y)-13}" text-anchor="middle" font-size="11" font-weight="600" fill="${s.color}">${+q.y.toFixed(1)}</text>`:'')});
+ const leg=series.length>1?'<div class="row" style="margin-top:8px">'+series.map(s=>`<span style="font-size:.85rem"><span style="color:${s.color}">●</span> ${esc(s.name)}</span>`).join('')+'</div>':'';
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${g}</svg>`+leg}
+function ringSvg(v,has){const r=78,c=2*Math.PI*r,o=has?c*(1-v/100):c;
+ return `<svg viewBox="0 0 200 200"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#7c6cff"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--grid)" stroke-width="16"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 100 100)" style="animation:rg 1.4s cubic-bezier(.2,.8,.2,1);--c:${c}"/></svg><b>${has?v.toFixed(1)+'%':'—'}<small>average</small></b><style>@keyframes rg{from{stroke-dashoffset:var(--c)}}</style>`}
+function render(){
+ const opts=S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')||'<option value="">— no subjects yet —</option>';
+ const cur=$('rs').value;$('rs').innerHTML=opts;if(cur)$('rs').value=cur;
+ const fv=$('fs').value||'all';$('fs').innerHTML='<option value="all">All subjects</option>'+S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ $('fs').value=S.subjects.some(s=>s.id===fv)||fv==='all'?fv:'all';
+ $('chips').innerHTML=S.subjects.length?S.subjects.map(s=>`<span class="chip" style="background:linear-gradient(135deg,${s.color},${s.color}aa)">${esc(s.name)}<button onclick="delS('${s.id}')" title="Delete">✕</button></span>`).join(''):'<span style="color:var(--muted)">No subjects yet — add your first one above.</span>';
+ const f=$('fs').value,recs=S.records.filter(r=>sub(r.sid)&&(f==='all'||r.sid===f)).sort((a,b)=>a.date<b.date?-1:1);
+ const ps=recs.map(pct),n=ps.length,avg=n?ps.reduce((a,b)=>a+b,0)/n:0;let trend='—',tc='#a78bfa';
+ if(n>=2){const d=ps[n-1]-ps.slice(0,-1).reduce((a,b)=>a+b,0)/(n-1);trend=`<span class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}%</span>`;tc=d>=0?'#34d399':'#fb7185'}
+ $('ring').innerHTML=ringSvg(avg,n>0);
+ const st=[['📝',n,'Papers logged','#7c6cff'],['🚀',n?Math.max(...ps).toFixed(1)+'%':'—','Best score','#34d399'],['🎯',n?Math.min(...ps).toFixed(1)+'%':'—','Lowest score','#f59e0b'],['📈',trend,'Latest vs earlier avg',tc]];
+ $('stats').innerHTML=st.map(s=>`<div class="stat" style="border-left-color:${s[3]}"><i>${s[0]}</i><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
+ const subs=f==='all'?S.subjects:S.subjects.filter(s=>s.id===f);
+ $('line').innerHTML=lineChart(subs.map(s=>({name:s.name,color:s.color,pts:recs.filter(r=>r.sid===s.id).map(r=>({t:new Date(r.date).getTime(),y:pct(r),n:r.name}))})));
+ const bars=S.subjects.map(s=>{const a=S.records.filter(r=>r.sid===s.id).map(pct);return{s,a:a.length?a.reduce((x,y)=>x+y,0)/a.length:null}}).filter(b=>b.a!==null).sort((x,y)=>y.a-x.a);
+ $('bars').innerHTML=bars.length?bars.map((b,i)=>`<div class="bar"><span>${i===0?'🥇 ':''}${esc(b.s.name)}</span><div><i style="width:${b.a}%;background:linear-gradient(90deg,${b.s.color}88,${b.s.color});box-shadow:0 0 14px ${b.s.color}88"></i></div><b>${b.a.toFixed(1)}%</b></div>`).join(''):emptySvg('No data yet');
+ $('tbl').innerHTML=recs.length?'<table><tr><th>Date</th><th>Subject</th><th>Paper</th><th>Marks</th><th>%</th><th>Grade</th><th></th></tr>'+recs.slice().reverse().map((r,i)=>{const s=sub(r.sid),p=pct(r),g=grade(p);return `<tr class="r" style="animation-delay:${Math.min(i,12)*.04}s"><td>${esc(r.date)}</td><td style="color:${s.color};font-weight:600">${esc(s.name)}</td><td>${esc(r.name)}</td><td>${r.score}/${r.max}</td><td>${p.toFixed(1)}%</td><td><span class="g" style="background:${g[1]}">${g[0]}</span></td><td><button class="ghost" style="padding:5px 14px;font-size:.8rem" onclick="delR('${r.id}')">Delete</button></td></tr>`}).join('')+'</table>':emptySvg('No papers logged yet');
+ const all=S.records.filter(r=>sub(r.sid)).sort((a,b)=>a.date<b.date?-1:1);
+ $('hline').innerHTML=lineChart(S.subjects.map(s=>({name:s.name,color:s.color,pts:all.filter(r=>r.sid===s.id).map(r=>({t:new Date(r.date).getTime(),y:pct(r),n:r.name}))})),'h',true);
+ counters()}
+render();go(location.hash.slice(1));
+</script>
+</body>
+</html>

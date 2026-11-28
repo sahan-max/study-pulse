@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Pulse</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+p {
+    color: #9caec5;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.loader {
+    width: 160px;
+    height: 4px;
+    background: #29364a;
+    margin: 30px auto 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loader::after {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 100%;
+    background: #38bdf8;
+    animation: loading 1.3s infinite ease-in-out;
+}
+
+@keyframes loading {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(350%); }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <img class="logo" src="assets/study-pulse-icon-512.png">
+    <h1>STUDY PULSE</h1>
+    <p>Your Learning Journey Starts Here</p>
+    <div class="loader"></div>
+</div>
+</body>
+</html>
