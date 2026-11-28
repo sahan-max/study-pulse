@@ -1,5 +1,6 @@
 
 const { app, BrowserWindow, Menu } = require('electron');
+const { autoUpdater } = require('electron-updater');
 
 let mainWindow;
 let splashWindow;
@@ -94,8 +95,32 @@ function createWindow() {
     });
 }
 
+
 app.whenReady().then(() => {
     createWindow();
+
+    // Auto Update
+    if (app.isPackaged) {
+        autoUpdater.crossOriginHeaders = () => [];
+
+        autoUpdater.on('checking-for-update', () => {
+            console.log('Checking for updates...');
+        });
+
+        autoUpdater.on('update-available', () => {
+            console.log('New update available!');
+        });
+
+        autoUpdater.on('update-not-available', () => {
+            console.log('Study Pulse is up to date.');
+        });
+
+        autoUpdater.on('error', (error) => {
+            console.error('Update error:', error);
+        });
+
+        autoUpdater.checkForUpdatesAndNotify();
+    }
 
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) {
@@ -103,6 +128,7 @@ app.whenReady().then(() => {
         }
     });
 });
+
 
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') {

@@ -1,11 +1,12 @@
+
 {
   "name": "study-pulse",
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
-  "start": "electron .",
-  "dist": "electron-builder --win nsis"
-},
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -15,30 +16,38 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-  "appId": "com.sahan.studypulse",
-  "productName": "Study Pulse",
-  "files": [
-  "main.js",
-  "index.html",
-  "about.html",
-  "splash.html",
-  "assets/**/*"
-],
-  "win": {
-  "icon": "assets/study-pulse-icon.ico",
-  "target": "nsis"
-},
-  
-"nsis": {
-  "oneClick": false,
-  "allowToChangeInstallationDirectory": true,
-  "createDesktopShortcut": true,
-  "createStartMenuShortcut": true,
-  "installerIcon": "assets/study-pulse-icon.ico",
-  "uninstallerIcon": "assets/study-pulse-icon.ico",
-  "installerHeader": "assets/installer-header.bmp",
-  "installerSidebar": "assets/installer-sidebar.bmp"
-}
-
-}
+    "appId": "com.sahan.studypulse",
+    "productName": "Study Pulse",
+    "files": [
+      "main.js",
+      "index.html",
+      "about.html",
+      "splash.html",
+      "assets/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sahan-max",
+        "repo": "study-pulse"
+      }
+    ],
+    "win": {
+      "icon": "assets/study-pulse-icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/study-pulse-icon.ico",
+      "uninstallerIcon": "assets/study-pulse-icon.ico",
+      "installerHeader": "assets/installer-header.bmp",
+      "installerSidebar": "assets/installer-sidebar.bmp"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
 }
